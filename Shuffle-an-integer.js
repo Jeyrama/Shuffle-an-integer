@@ -44,3 +44,25 @@ Examples:
 
 
 // Solution
+
+function shuffint(n) {
+  function shuffleArray(array) {
+      for (let i = array.length - 1; i >= 0; i--) {
+          const j = parseInt(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+  }
+
+  const bin = n.toString(2);
+
+  let bits = [...bin];
+  const ones = bits.filter(v => v === "1").length;
+  if (ones === 0 || ones === bin.length) return 0;
+
+  while (bits.join("") === bin) {
+      bits = shuffleArray(bits);
+  }
+
+  return parseInt(bits.join(""), 2);
+}
