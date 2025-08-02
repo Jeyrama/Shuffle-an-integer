@@ -68,3 +68,16 @@ function shuffint(n) {
 }
 
 // or
+
+function shuffint(n) {
+  let binary = [...n.toString(2)];
+  if (binary.every(digit => digit == '1')) {
+    return 0;
+  }
+  let result = n;
+  while (result == n) {
+    let shuffled = binary.sort((a, b) => Math.random() - .5);
+    result = parseInt(shuffled.join(''), 2);
+  }
+  return result;
+}
