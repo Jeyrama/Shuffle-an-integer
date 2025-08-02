@@ -66,3 +66,5 @@ function shuffint(n) {
 
   return parseInt(bits.join(""), 2);
 }
+
+// or
